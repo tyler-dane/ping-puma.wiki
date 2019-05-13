@@ -1,0 +1,22 @@
+### Making Model Changes
+- Change your models (in models.py).
+- Run `python manage.py makemigrations` to create migrations for those changes
+- Run `python manage.py migrate` to apply those changes to the database.
+- [Django Doc](https://docs.djangoproject.com/en/2.2/intro/tutorial02/)
+
+Reminders
+- Need to add model to `admin.py` in order for them to show up in admin site
+- flush db: `python manage.py flush`
+    - deletes admin data, too, though. So use `python manage.py createsuperuser`
+- if getting `ValueError`s after trying to `migrate`, delete all migrations under `migrations/`
+(except `__init__.py`) and `makemigrations` and `migrate` again
+- ^ might also have to delete sqlite3 db
+
+### Listing key, values in POST
+```
+        for key, value in request.POST.items():
+            print('Key: %s \n Value: %s' % (key, value))
+```
+
+### Other
+- accessing shell `python manage.py shell`

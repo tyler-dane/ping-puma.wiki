@@ -18,5 +18,10 @@ Reminders
             print('Key: %s \n Value: %s' % (key, value))
 ```
 
-### Other
-- accessing shell `python manage.py shell`
+### Using the Shell
+```python manage.py shell
+from pings.models import Company, Guest, Ping
+Company.objects.all()
+Guest.objects.all().filter(roomNumber=349)
+Guest.objects.all().filter(lastName='Hopper')
+```

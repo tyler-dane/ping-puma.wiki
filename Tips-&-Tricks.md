@@ -25,6 +25,13 @@ Company.objects.all()
 Guest.objects.all().filter(roomNumber=349)
 Guest.objects.all().filter(lastName='Hopper')
 Ping.objects.all()[:2]
-Guest.objects.all().order_by('startTimestamp')[:2]     # first two guests to have checked in
+Guest.objects.all().order_by('startTimestamp')[:2] # first two guests to have checked in
 
+# Get count of pings per company
+from django.db.models import Count
+q = Ping.objects.annotate(Count('company'))
+q[1].company_count # for second company in set
+
+# order book query set by number of authors that have contributed
+Book.objects.annotate(num_authors=Count('authors')).order_by('num_authors')
 ```

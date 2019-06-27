@@ -18,10 +18,13 @@ Reminders
             print('Key: %s \n Value: %s' % (key, value))
 ```
 
-### Using the Shell
+### Query Examples
 ```python manage.py shell
 from pings.models import Company, Guest, Ping
 Company.objects.all()
 Guest.objects.all().filter(roomNumber=349)
 Guest.objects.all().filter(lastName='Hopper')
+Ping.objects.all()[:2]
+Guest.objects.all().order_by('startTimestamp')[:2]     # first two guests to have checked in
+
 ```

@@ -34,4 +34,11 @@ q[1].company_count # for second company in set
 
 # order book query set by number of authors that have contributed
 Book.objects.annotate(num_authors=Count('authors')).order_by('num_authors')
+
+# Number of Pings with 'testing' subject. Requires field to be TextField
+Ping.objects.filter(subject="testing").count()
+
+# Number of Pings that Comany with id 999 has:
+Ping.objects.filter(company=999).aggregate(Count('company'))
+    {'company__count': 3}
 ```
